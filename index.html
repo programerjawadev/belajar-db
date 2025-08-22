@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Belajar database hadi</title>
+  <link rel="shortcut icon" href="img/image.png" type="image/x-icon">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config for dark theme + fonts
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "Helvetica Neue", "Arial"],
+          },
+          colors: {
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63',
+            }
+          },
+          boxShadow: {
+            glow: "0 0 0 1px rgba(34,211,238,.2), 0 0 40px rgba(34,211,238,.08)",
+          },
+          backgroundImage: {
+            mesh: "radial-gradient(30% 50% at 20% 10%, rgba(34,211,238,.15) 0%, transparent 60%), radial-gradient(40% 40% at 80% 20%, rgba(99,102,241,.15) 0%, transparent 60%), radial-gradient(35% 35% at 50% 80%, rgba(16,185,129,.12) 0%, transparent 60%)",
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+    /* Better code wrapping */
+    pre { white-space: pre-wrap; word-wrap: break-word; }
+  </style>
+</head>
+<body class="min-h-screen bg-neutral-950 text-neutral-100 font-sans selection:bg-brand-400/30 selection:text-white">
+  <!-- Floating Grid Background -->
+  <div class="fixed inset-0 -z-10 bg-mesh opacity-70"></div>
+  <div class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_60%)]"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-neutral-900/60 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <div class="size-8 rounded-xl bg-brand-500/20 border border-brand-400/30 grid place-items-center text-brand-300 shadow-glow">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v18m9-9H3"/></svg>
+      </div>
+      <div class="flex-1">
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Belajar Database Hadi</h1>
+        <p class="text-xs text-neutral-400">Rangkuman MySQL: Sintaks, Tipe Data, Fungsi & Kegunaan</p>
+      </div>
+      <nav class="hidden sm:flex items-center gap-1">
+        <a href="#sintaks" class="px-3 py-2 text-sm rounded-xl hover:bg-white/5 border border-white/10">Sintaks</a>
+        <a href="#tipe-data" class="px-3 py-2 text-sm rounded-xl hover:bg-white/5 border border-white/10">Tipe Data</a>
+        <a href="#faq" class="px-3 py-2 text-sm rounded-xl hover:bg-white/5 border border-white/10">FAQ</a>
+        <a href="#footer" class="px-3 py-2 text-sm rounded-xl hover:bg-white/5 border border-white/10">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative">
+    <div class="max-w-6xl mx-auto px-4 pt-10 pb-8">
+      <div class="grid md:grid-cols-2 gap-6 items-center">
+        <div>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+            Ringkas, tajam, dan <span class="text-brand-300">siap praktik</span>
+          </h2>
+          <p class="mt-4 text-neutral-300">Halaman ini merangkum perintah inti MySQL dan pilihan tipe data yang tepat, lengkap dengan contoh yang bisa langsung kamu pakai.</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="#sintaks" class="rounded-2xl px-5 py-3 text-sm font-semibold bg-brand-600 hover:bg-brand-500 shadow-glow">Mulai dari Sintaks</a>
+            <a href="#tipe-data" class="rounded-2xl px-5 py-3 text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10">Lihat Tipe Data</a>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl shadow-brand-500/10">
+            <div class="flex items-center justify-between px-3 py-2 text-xs text-neutral-300">
+              <span class="font-mono">mysql> Demo</span>
+              <button class="copy-demo rounded-xl px-3 py-1 border border-white/10 hover:bg-white/10">Copy</button>
+            </div>
+            <pre class="rounded-2xl bg-neutral-900/80 border border-white/10 p-4 text-sm overflow-x-auto" id="demo-snippet"><code>CREATE DATABASE toko;
+USE toko;
+
+CREATE TABLE produk (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100),
+  harga DECIMAL(10,2),
+  stok INT
+);
+
+INSERT INTO produk (nama, harga, stok)
+VALUES ('Laptop', 12000000, 10);
+
+SELECT * FROM produk ORDER BY harga DESC LIMIT 5;
+</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search / Quick Nav -->
+  <section class="max-w-6xl mx-auto px-4">
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="md:col-span-2 rounded-3xl p-4 border border-white/10 bg-white/5">
+        <label class="text-sm text-neutral-300">Cari topik</label>
+        <div class="mt-2 flex items-center gap-2">
+          <input id="search" type="text" placeholder="mis: INSERT, DECIMAL, JOIN" class="w-full rounded-2xl bg-neutral-900/70 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-brand-500"/>
+          <button id="clearSearch" class="rounded-2xl px-4 py-3 border border-white/10 hover:bg-white/10">Clear</button>
+        </div>
+        <p class="text-xs text-neutral-400 mt-2">Filter kartu di bawah berdasarkan kata kunci.</p>
+      </div>
+      <div class="rounded-3xl p-4 border border-white/10 bg-gradient-to-br from-brand-600/20 to-purple-500/10">
+        <p class="text-sm text-neutral-200">Judul</p>
+        <p class="text-lg font-semibold">belajar database hadi</p>
+        <p class="text-xs text-neutral-400 mt-1">Sinauo dhe</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sintaks Utama -->
+  <section id="sintaks" class="max-w-6xl mx-auto px-4 pt-10">
+    <h3 class="text-2xl font-bold tracking-tight">Sintaks Utama & Kegunaan</h3>
+    <p class="text-neutral-300 mt-1">Perintah paling sering dipakai saat bekerja dengan MySQL.</p>
+
+    <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="cards">
+      <!-- Card Template Reusable via HTML -->
+      <article class="card group rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 transition p-4" data-keywords="create database show databases use drop database membuat menghapus memilih">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">Database</h4>
+          <button class="copy rounded-xl px-3 py-1 text-xs border border-white/10 group-hover:bg-white/10" data-target="code-db">Copy</button>
+        </div>
+        <pre id="code-db" class="mt-3 bg-neutral-900/70 border border-white/10 rounded-2xl p-3 text-sm"><code>CREATE DATABASE nama_database;
+SHOW DATABASES;
+USE nama_database;
+DROP DATABASE nama_database;
+</code></pre>
+        <p class="text-sm text-neutral-400 mt-2">Buat, lihat, pilih, dan hapus database.</p>
+      </article>
+
+      <article class="card group rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 transition p-4" data-keywords="create table describe show tables drop table membuat tabel struktur">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">Tabel</h4>
+          <button class="copy rounded-xl px-3 py-1 text-xs border border-white/10 group-hover:bg-white/10" data-target="code-table">Copy</button>
+        </div>
+        <pre id="code-table" class="mt-3 bg-neutral-900/70 border border-white/10 rounded-2xl p-3 text-sm"><code>CREATE TABLE produk (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama_produk VARCHAR(100),
+  harga DECIMAL(10,2),
+  stok INT
+);
+SHOW TABLES;
+DESCRIBE produk;
+DROP TABLE produk;
+</code></pre>
+        <p class="text-sm text-neutral-400 mt-2">Kelola struktur tabel.</p>
+      </article>
+
+      <article class="card group rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 transition p-4" data-keywords="crud insert select update delete filter order by limit where">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">CRUD + Filter</h4>
+          <button class="copy rounded-xl px-3 py-1 text-xs border border-white/10 group-hover:bg-white/10" data-target="code-crud">Copy</button>
+        </div>
+        <pre id="code-crud" class="mt-3 bg-neutral-900/70 border border-white/10 rounded-2xl p-3 text-sm"><code>INSERT INTO produk (nama_produk, harga, stok)
+VALUES ('Laptop', 12000000, 10);
+
+SELECT * FROM produk WHERE stok > 5
+ORDER BY harga DESC
+LIMIT 5;
+
+UPDATE produk SET harga = 11000000 WHERE id = 1;
+DELETE FROM produk WHERE id = 1;
+</code></pre>
+        <p class="text-sm text-neutral-400 mt-2">Operasi data + penyaringan, pengurutan, pembatasan.</p>
+      </article>
+
+      <article class="card group rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 transition p-4" data-keywords="agregasi count sum avg max min">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">Agregasi</h4>
+          <button class="copy rounded-xl px-3 py-1 text-xs border border-white/10 group-hover:bg-white/10" data-target="code-agg">Copy</button>
+        </div>
+        <pre id="code-agg" class="mt-3 bg-neutral-900/70 border border-white/10 rounded-2xl p-3 text-sm"><code>SELECT COUNT(*) FROM produk;
+SELECT SUM(stok) FROM produk;
+SELECT AVG(harga) FROM produk;
+SELECT MAX(harga), MIN(harga) FROM produk;
+</code></pre>
+        <p class="text-sm text-neutral-400 mt-2">Hitung jumlah, total, rata-rata, nilai ekstrem.</p>
+      </article>
+
+      <article class="card group rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 transition p-4" data-keywords="relasi join inner left right foreign key kategori produk">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">Relasi (JOIN)</h4>
+          <button class="copy rounded-xl px-3 py-1 text-xs border border-white/10 group-hover:bg-white/10" data-target="code-join">Copy</button>
+        </div>
+        <pre id="code-join" class="mt-3 bg-neutral-900/70 border border-white/10 rounded-2xl p-3 text-sm"><code>SELECT p.nama_produk, k.nama_kategori
+FROM produk p
+INNER JOIN kategori k ON p.id_kategori = k.id;
+-- LEFT/RIGHT JOIN juga tersedia
+</code></pre>
+        <p class="text-sm text-neutral-400 mt-2">Gabungkan data antar-tabel.</p>
+      </article>
+
+      <article class="card group rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 transition p-4" data-keywords="user privilege grant create user security hak akses">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">User & Privilege</h4>
+          <button class="copy rounded-xl px-3 py-1 text-xs border border-white/10 group-hover:bg-white/10" data-target="code-user">Copy</button>
+        </div>
+        <pre id="code-user" class="mt-3 bg-neutral-900/70 border border-white/10 rounded-2xl p-3 text-sm"><code>CREATE USER 'hadi'@'localhost' IDENTIFIED BY 'password123';
+GRANT ALL PRIVILEGES ON nama_database.* TO 'hadi'@'localhost';
+FLUSH PRIVILEGES;
+</code></pre>
+        <p class="text-sm text-neutral-400 mt-2">Kelola keamanan akses database.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Tipe Data -->
+  <section id="tipe-data" class="max-w-6xl mx-auto px-4 pt-12">
+    <h3 class="text-2xl font-bold tracking-tight">Tipe Data MySQL & Kapan Dipakai</h3>
+    <p class="text-neutral-300 mt-1">Pilih tipe data yang tepat untuk akurasi dan performa.</p>
+
+    <div class="mt-6 grid lg:grid-cols-2 gap-5">
+      <!-- Numerik -->
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">Numerik</h4>
+          <span class="text-xs text-neutral-400">INT, BIGINT, DECIMAL, FLOAT, DOUBLE, BOOL</span>
+        </div>
+        <ul class="mt-3 space-y-2 text-sm text-neutral-300 list-disc list-inside">
+          <li><span class="font-semibold">INT/TINYINT/SMALLINT/BIGINT</span> — bilangan bulat untuk ID, stok, umur, dll.</li>
+          <li><span class="font-semibold">DECIMAL(p,s)</span> — uang/keuangan (presisi tetap), contoh: <code>DECIMAL(10,2)</code>.</li>
+          <li><span class="font-semibold">FLOAT/DOUBLE</span> — pecahan untuk data ilmiah/sensor (approksimasi).</li>
+          <li><span class="font-semibold">BOOLEAN</span> — true/false (disimpan sebagai 0/1).</li>
+        </ul>
+        <details class="mt-4 rounded-2xl border border-white/10 bg-neutral-900/60 p-4">
+          <summary class="cursor-pointer text-sm font-semibold">Contoh</summary>
+<pre class="mt-3 text-sm"><code>CREATE TABLE transaksi (
+  id BIGINT PRIMARY KEY,
+  total DECIMAL(12,2),
+  sudah_bayar BOOLEAN
+);
+</code></pre>
+        </details>
+      </div>
+
+      <!-- String -->
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">String / Teks</h4>
+          <span class="text-xs text-neutral-400">CHAR, VARCHAR, (TINY|MEDIUM|LONG)TEXT, ENUM, SET</span>
+        </div>
+        <ul class="mt-3 space-y-2 text-sm text-neutral-300 list-disc list-inside">
+          <li><span class="font-semibold">CHAR(n)</span> — panjang tetap (mis: kode pos <code>CHAR(5)</code>).</li>
+          <li><span class="font-semibold">VARCHAR(n)</span> — panjang fleksibel (nama, alamat, judul).</li>
+          <li><span class="font-semibold">TEXT</span> — teks panjang (artikel, catatan), varian TINY/MEDIUM/LONG sesuai kebutuhan.</li>
+          <li><span class="font-semibold">ENUM</span> — pilihan tunggal dari daftar tetap (mis: <code>'L','P'</code>).</li>
+          <li><span class="font-semibold">SET</span> — multi-pilihan dari daftar tetap (mis: hobi).</li>
+        </ul>
+        <details class="mt-4 rounded-2xl border border-white/10 bg-neutral-900/60 p-4">
+          <summary class="cursor-pointer text-sm font-semibold">Contoh</summary>
+<pre class="mt-3 text-sm"><code>CREATE TABLE user_profile (
+  id INT PRIMARY KEY,
+  nama VARCHAR(100),
+  gender ENUM('Laki-laki','Perempuan'),
+  hobi SET('Membaca','Olahraga','Ngoding')
+);
+</code></pre>
+        </details>
+      </div>
+
+      <!-- DateTime -->
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">Tanggal & Waktu</h4>
+          <span class="text-xs text-neutral-400">DATE, TIME, DATETIME, TIMESTAMP, YEAR</span>
+        </div>
+        <ul class="mt-3 space-y-2 text-sm text-neutral-300 list-disc list-inside">
+          <li><span class="font-semibold">DATE</span> — tanggal saja (<code>YYYY-MM-DD</code>).</li>
+          <li><span class="font-semibold">DATETIME</span> — tanggal + jam (umum untuk aplikasi bisnis).</li>
+          <li><span class="font-semibold">TIMESTAMP</span> — otomatis waktu server/UTC; ideal untuk log.</li>
+          <li><span class="font-semibold">TIME</span> — jam/menit/detik; jadwal buka/tutup.</li>
+          <li><span class="font-semibold">YEAR</span> — tahun saja.</li>
+        </ul>
+        <details class="mt-4 rounded-2xl border border-white/10 bg-neutral-900/60 p-4">
+          <summary class="cursor-pointer text-sm font-semibold">Contoh</summary>
+<pre class="mt-3 text-sm"><code>CREATE TABLE aktivitas (
+  id INT PRIMARY KEY,
+  dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  diubah_pada DATETIME NULL
+);
+</code></pre>
+        </details>
+      </div>
+
+      <!-- Binary -->
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">Biner / BLOB</h4>
+          <span class="text-xs text-neutral-400">(TINY|MEDIUM|LONG)BLOB</span>
+        </div>
+        <ul class="mt-3 space-y-2 text-sm text-neutral-300 list-disc list-inside">
+          <li><span class="font-semibold">BLOB</span> — simpan data biner (gambar/file); gunakan dengan bijak karena ukuran besar.</li>
+          <li>Variasi TINY/MEDIUM/LONG menyesuaikan kapasitas (hingga ~4GB pada LONGBLOB).</li>
+        </ul>
+        <details class="mt-4 rounded-2xl border border-white/10 bg-neutral-900/60 p-4">
+          <summary class="cursor-pointer text-sm font-semibold">Contoh</summary>
+<pre class="mt-3 text-sm"><code>CREATE TABLE lampiran (
+  id INT PRIMARY KEY,
+  nama_file VARCHAR(255),
+  data LONGBLOB
+);
+</code></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ / Tips -->
+  <section id="faq" class="max-w-6xl mx-auto px-4 pt-12 pb-8">
+    <h3 class="text-2xl font-bold tracking-tight">Tips Pemilihan Tipe Data</h3>
+    <div class="mt-4 grid md:grid-cols-2 gap-4">
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <h4 class="font-semibold">Praktik terbaik</h4>
+        <ul class="mt-3 text-sm text-neutral-300 space-y-2 list-disc list-inside">
+          <li>Pakai <span class="font-semibold">DECIMAL</span> untuk uang; hindari FLOAT/DOUBLE untuk nominal.</li>
+          <li>Gunakan <span class="font-semibold">VARCHAR</span> untuk teks; <span class="font-semibold">TEXT</span> jika sangat panjang.</li>
+          <li>Pakai <span class="font-semibold">TIMESTAMP</span> untuk otomatis menjejak waktu.</li>
+          <li><span class="font-semibold">ENUM/SET</span> berguna untuk daftar nilai terbatas.</li>
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <h4 class="font-semibold">Kinerja & Skalabilitas</h4>
+        <ul class="mt-3 text-sm text-neutral-300 space-y-2 list-disc list-inside">
+          <li>Pilih tipe data sekecil mungkin tanpa mengorbankan kebutuhan.</li>
+          <li>Index kolom yang sering dipakai di WHERE/JOIN untuk performa.</li>
+          <li>Hindari menyimpan file besar di BLOB; pertimbangkan object storage + URL.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="border-t border-white/10 mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-neutral-400">
+      <p>© 2025 Belajar Database Hadi </p>
+      <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 hover:bg-white/10"><svg xmlns='http://www.w3.org/2000/svg' class='size-4' viewBox='0 0 24 24' fill='none' stroke='currentColor'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M5 12h14M12 5l7 7-7 7'/></svg> Kembali ke atas</a>
+    </div>
+  </footer>
+
+  <script>
+    // Copy buttons
+    function copyFrom(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      const text = el.innerText;
+      navigator.clipboard.writeText(text).then(()=>{
+        toast('Disalin ke clipboard');
+      });
+    }
+    document.querySelectorAll('.copy').forEach(btn=>{
+      btn.addEventListener('click',()=>copyFrom(btn.dataset.target));
+    });
+    document.querySelector('.copy-demo')?.addEventListener('click',()=>copyFrom('demo-snippet'));
+
+    // Search filter
+    const search = document.getElementById('search');
+    const clear = document.getElementById('clearSearch');
+    const cards = document.querySelectorAll('#cards .card');
+
+    function applyFilter(){
+      const q = (search.value || '').toLowerCase().trim();
+      cards.forEach(card=>{
+        const kw = (card.dataset.keywords || card.innerText).toLowerCase();
+        const show = kw.includes(q);
+        card.style.display = show ? '' : 'none';
+      });
+    }
+
+    search?.addEventListener('input', applyFilter);
+    clear?.addEventListener('click', ()=>{ search.value=''; applyFilter(); search.focus(); });
+
+    // Tiny toast
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-neutral-800/90 border border-white/10 text-sm shadow-glow z-[60]';
+      document.body.appendChild(t);
+      setTimeout(()=>t.remove(), 1600);
+    }
+  </script>
+</body>
+</html>
